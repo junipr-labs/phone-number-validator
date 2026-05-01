@@ -1,0 +1,25 @@
+{
+  "name": "@junipr/phone-number-validator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Validate and format phone numbers worldwide. Detect carrier, line type (mobile/landline/VoIP), timezone, and region. Batch processing up to 100K numbers. Uses Google's libphonenumber — no external API needed.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "libphonenumber-js": "^1.10.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}
