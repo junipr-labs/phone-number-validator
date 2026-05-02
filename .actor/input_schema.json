@@ -1,0 +1,92 @@
+{
+  "title": "Phone Number Validator Input",
+  "description": "Configure which phone numbers to validate and which enrichment checks to perform.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "phoneNumbers": {
+      "title": "Phone Numbers",
+      "description": "List of phone numbers to validate. Accepts any format: E.164 (+14155552671), international (+1 415 555 2671), national ((415) 555-2671), with dashes, dots, parentheses, extensions, or vanity letters (1-800-FLOWERS). Min 1, max 100,000 numbers.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["+14155552671", "+442079460958", "+81312345678"],
+      "editor": "stringList"
+    },
+    "defaultCountryCode": {
+      "title": "Default Country Code",
+      "description": "ISO 3166-1 alpha-2 country code applied when phone numbers lack a country prefix. Examples: US, GB, JP, DE, AU. Used for numbers like (415) 555-2671 that have no country code.",
+      "type": "string",
+      "default": "US",
+      "editor": "textfield"
+    },
+    "detectCarrier": {
+      "title": "Detect Carrier",
+      "description": "Attempt to detect the carrier/operator for the phone number. Note: carrier detection is limited in the underlying library and may return null for most numbers.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "detectLineType": {
+      "title": "Detect Line Type",
+      "description": "Detect the line type: mobile, landline, VoIP, toll-free, premium-rate, shared-cost, personal, pager, UAN, or short-code. Essential for SMS campaign targeting (mobile only) and fraud prevention (VoIP detection).",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeTimezone": {
+      "title": "Include Timezone",
+      "description": "Return timezone(s) associated with the phone number's geographic area based on country.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeGeocode": {
+      "title": "Include Geographic Region",
+      "description": "Return the country/region name associated with the phone number.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "strictValidation": {
+      "title": "Strict Validation",
+      "description": "When enabled, rejects numbers that parse but are not valid for the detected country's numbering plan (wrong digit count, invalid area code, etc.). When disabled, accepts numbers that parse successfully even if not strictly valid.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "outputFormat": {
+      "title": "Output Format",
+      "description": "Which formatted versions to include in output. 'all' includes E.164, national, international, and RFC3966 formats. 'e164' returns E.164 only (+14155552671). 'national' returns national format only ((415) 555-2671).",
+      "type": "string",
+      "default": "all",
+      "editor": "select",
+      "enum": ["all", "e164", "national"],
+      "enumTitles": ["All formats (E.164 + national + international + RFC3966)", "E.164 only (+14155552671)", "National format only ((415) 555-2671)"]
+    },
+    "onlyValid": {
+      "title": "Output Valid Numbers Only",
+      "description": "When enabled, only numbers that pass validation are written to the dataset. Invalid numbers are skipped.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "onlyMobile": {
+      "title": "Output Mobile Numbers Only",
+      "description": "When enabled, only numbers detected as mobile line type are written to the dataset. Useful for SMS campaign targeting.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "description": "Maximum number of phone numbers to process simultaneously. Higher values process faster but use more memory.",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number"
+    }
+  }
+}

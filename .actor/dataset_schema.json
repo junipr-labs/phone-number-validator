@@ -1,0 +1,142 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string",
+        "title": "Input",
+        "description": "The original phone number string as provided in input",
+        "example": "+1 (415) 555-2671"
+      },
+      "isValid": {
+        "type": "boolean",
+        "title": "Is Valid",
+        "description": "Overall validity — true if the number parses correctly and is valid for the detected country's numbering plan",
+        "example": true
+      },
+      "isPossible": {
+        "type": "boolean",
+        "title": "Is Possible",
+        "description": "Whether the number has a plausible length for the detected country (weaker check than isValid)",
+        "example": true
+      },
+      "e164": {
+        "type": ["string", "null"],
+        "title": "E.164 Format",
+        "description": "Phone number in E.164 international format (e.g., +14155552671). Null if parsing failed.",
+        "example": "+14155552671"
+      },
+      "nationalFormat": {
+        "type": ["string", "null"],
+        "title": "National Format",
+        "description": "Phone number formatted for dialing within the country (e.g., (415) 555-2671 for US). Null if not available.",
+        "example": "(415) 555-2671"
+      },
+      "internationalFormat": {
+        "type": ["string", "null"],
+        "title": "International Format",
+        "description": "Phone number in international dialing format with country code (e.g., +1 415 555 2671). Null if not available.",
+        "example": "+1 415 555 2671"
+      },
+      "rfc3966": {
+        "type": ["string", "null"],
+        "title": "RFC3966 Format",
+        "description": "Phone number as a tel: URI per RFC3966 (e.g., tel:+14155552671). Null if not available.",
+        "example": "tel:+14155552671"
+      },
+      "countryCode": {
+        "type": ["string", "null"],
+        "title": "Country Code",
+        "description": "ISO 3166-1 alpha-2 country code detected for this number (e.g., US, GB, JP). Null if unknown.",
+        "example": "US"
+      },
+      "countryCallingCode": {
+        "type": ["string", "null"],
+        "title": "Country Calling Code",
+        "description": "International dialing prefix for this number's country (e.g., 1 for US/CA, 44 for GB, 81 for JP). Null if unknown.",
+        "example": "1"
+      },
+      "nationalNumber": {
+        "type": ["string", "null"],
+        "title": "National Number",
+        "description": "The significant digits of the phone number without the country calling code. Null if parsing failed.",
+        "example": "4155552671"
+      },
+      "extension": {
+        "type": ["string", "null"],
+        "title": "Extension",
+        "description": "Phone extension extracted from the input (e.g., 'ext. 123' → '123'). Null if no extension present.",
+        "example": null
+      },
+      "lineType": {
+        "type": ["string", "null"],
+        "title": "Line Type",
+        "description": "Detected line type: mobile, landline, voip, toll_free, premium_rate, shared_cost, personal, pager, uan, short_code, or unknown. Null if detectLineType is disabled.",
+        "example": "mobile"
+      },
+      "carrier": {
+        "type": ["string", "null"],
+        "title": "Carrier",
+        "description": "Carrier/operator name if detectable. Null if carrier information is not available for this number.",
+        "example": null
+      },
+      "region": {
+        "type": ["string", "null"],
+        "title": "Region",
+        "description": "Geographic region or country name associated with the number (e.g., 'United States', 'United Kingdom'). Null if not available.",
+        "example": "United States"
+      },
+      "timezones": {
+        "type": "array",
+        "title": "Timezones",
+        "description": "List of timezone identifiers (IANA format) associated with the number's geographic area. Empty array if not available.",
+        "items": {
+          "type": "string"
+        },
+        "example": ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles"]
+      },
+      "validationErrors": {
+        "type": "array",
+        "title": "Validation Errors",
+        "description": "List of validation error/warning codes. Non-fatal — one error does not stop the batch. Codes: EMPTY_INPUT, PARSE_FAILED, INVALID_LENGTH, COUNTRY_ASSUMED, AMBIGUOUS_COUNTRY, CARRIER_UNAVAILABLE, GEOCODE_UNAVAILABLE.",
+        "items": {
+          "type": "string"
+        },
+        "example": []
+      },
+      "checkedAt": {
+        "type": "string",
+        "title": "Checked At",
+        "description": "ISO 8601 timestamp when this phone number was validated",
+        "example": "2026-03-11T12:00:00.000Z"
+      }
+    },
+    "required": ["input", "isValid", "isPossible", "timezones", "validationErrors", "checkedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Phone Number Validation Results",
+      "description": "Overview of validated phone numbers with validity, formatting, and line type detection",
+      "transformation": {
+        "fields": ["input", "isValid", "isPossible", "e164", "countryCode", "lineType", "carrier", "region", "nationalFormat", "validationErrors"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "input": { "label": "Input", "format": "text" },
+          "isValid": { "label": "Valid", "format": "boolean" },
+          "isPossible": { "label": "Possible", "format": "boolean" },
+          "e164": { "label": "E.164", "format": "text" },
+          "countryCode": { "label": "Country", "format": "text" },
+          "lineType": { "label": "Line Type", "format": "text" },
+          "carrier": { "label": "Carrier", "format": "text" },
+          "region": { "label": "Region", "format": "text" },
+          "nationalFormat": { "label": "National Format", "format": "text" },
+          "validationErrors": { "label": "Errors", "format": "text" }
+        }
+      }
+    }
+  }
+}

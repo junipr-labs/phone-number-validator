@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Phone Number Validator Output",
+  "description": "Validated phone numbers with E.164 formatting, line type detection, timezone, region, and run summary statistics.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Validated Phone Numbers",
+      "description": "Phone number validation results with E.164 format, line type (mobile/landline/VoIP), country, region, timezones, and validation errors.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
